@@ -34,6 +34,9 @@ RUN php artisan storage:link || true
 
 RUN chown -R www-data:www-data storage bootstrap/cache
 
+RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf \
+    && a2enmod rewrite
+
 EXPOSE 80
 
-CMD php artisan serve --host=0.0.0.0 --port=${PORT}
+CMD ["apache2-foreground"]
