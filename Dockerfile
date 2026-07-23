@@ -1,4 +1,4 @@
-FROM php:8.4-apache
+FROM php:8.4-cli-bookworm
 
 WORKDIR /var/www/html
 
@@ -9,17 +9,13 @@ RUN apt-get update && apt-get install -y \
     libpng-dev \
     libonig-dev \
     libxml2-dev \
-    curl \
     && docker-php-ext-install \
     pdo_mysql \
     mbstring \
     zip \
     gd \
-    exif
-
-RUN a2dismod mpm_event || true \
-    && a2dismod mpm_worker || true \
-    && a2enmod mpm_prefork rewrite
+    exif \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
@@ -31,16 +27,10 @@ RUN composer install \
     --prefer-dist \
     --optimize-autoloader
 
-
 RUN php artisan storage:link || true
 
-RUN chown -R www-data:www-data storage bootstrap/cache
+RUN chmod -R 775 storage bootstrap/cache
 
-RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf \
-    && a2dismod mpm_event || true \
-    && a2dismod mpm_worker || true \
-    && a2enmod mpm_prefork rewrite
+EXPOSE 8080
 
-EXPOSE 80
-
-CMD ["apache2-foreground"]
+CMD php artisan serve --host=0.0.0.0 --port=${PORT}
