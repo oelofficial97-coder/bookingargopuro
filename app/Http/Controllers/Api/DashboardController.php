@@ -1,0 +1,3 @@
+<?php
+namespace App\Http\Controllers\Api;use App\Http\Controllers\Controller;use Illuminate\Http\Request;
+class DashboardController extends Controller{public function __invoke(Request $r){$b=$r->user()->bookings()->with(['pembayaran','tiket'])->get();return ['success'=>true,'message'=>'Dashboard berhasil diambil','data'=>['total_booking'=>$b->count(),'booking_aktif'=>$b->whereIn('status_booking.value',['approved','paid','ticket_generated','hiking'])->count(),'payment_status'=>$b->map(fn($x)=>$x->pembayaran?->status_pembayaran)->filter()->values(),'ticket_aktif'=>$b->filter(fn($x)=>$x->tiket&&!$x->tiket->status_checkout)->count(),'hiking_status'=>$b->contains(fn($x)=>$x->tiket?->status_checkin&&!$x->tiket?->status_checkout)]];}}

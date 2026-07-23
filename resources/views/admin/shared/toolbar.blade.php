@@ -1,0 +1,1 @@
+<div class="card"><div class="card-body py-2"><form class="form-inline"><input class="form-control mr-2" name="search" value="{{ request('search') }}" placeholder="Pencarian..."><button class="btn btn-secondary"><i class="fas fa-search"></i></button><a class="btn btn-success ml-auto" href="{{ $createRoute }}"><i class="fas fa-plus mr-1"></i>{{ $label }}</a></form></div></div>

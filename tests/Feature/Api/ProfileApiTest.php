@@ -1,0 +1,4 @@
+<?php
+namespace Tests\Feature\Api;
+use App\Models\User;use Illuminate\Foundation\Testing\RefreshDatabase;use Tests\TestCase;
+class ProfileApiTest extends TestCase{use RefreshDatabase;private function token(User $u):string{return $u->createToken('test')->plainTextToken;}public function test_user_can_view_profile():void{$u=User::factory()->create();$this->withToken($this->token($u))->getJson('/api/profile')->assertOk()->assertJsonPath('data.id',$u->id);}public function test_user_can_update_profile():void{$u=User::factory()->create();$this->withToken($this->token($u))->putJson('/api/profile',['nama'=>'Nama Baru','nomor_hp'=>'081234'])->assertOk()->assertJsonPath('data.name','Nama Baru');$this->assertDatabaseHas('users',['id'=>$u->id,'phone'=>'081234']);}public function test_profile_requires_token():void{$this->getJson('/api/profile')->assertUnauthorized();}}

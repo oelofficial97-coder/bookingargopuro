@@ -1,0 +1,1 @@
+<a class="btn btn-sm btn-outline-primary" href="{{ $editRoute }}"><i class="fas fa-edit"></i></a><form class="d-inline delete-form" method="POST" action="{{ $deleteRoute }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button></form>

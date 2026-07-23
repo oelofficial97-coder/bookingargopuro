@@ -1,0 +1,6 @@
+@extends('admin.layouts.app')
+@section('title','Riwayat Pendakian')
+@section('breadcrumb')<li class="breadcrumb-item active">Riwayat Pendakian</li>@endsection
+@section('content')
+<div class="card"><div class="card-header"><h3 class="card-title"><i class="fas fa-history mr-2"></i>Pendakian Selesai</h3><a class="btn btn-outline-success btn-sm float-right" href="{{ route('admin.hiking.index') }}">Pendakian Aktif</a></div><div class="card-body table-responsive p-0"><table class="table table-hover"><thead><tr><th>Kode Tiket</th><th>Nama Ketua</th><th>Jalur</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead><tbody>@forelse($tickets as $ticket)<tr><td><strong>{{ $ticket->nomor_tiket }}</strong></td><td>{{ $ticket->booking->user->name }}</td><td>{{ $ticket->booking->jalur->nama_jalur }}</td><td>{{ $ticket->checkin_at?->format('d/m/Y H:i') }}</td><td>{{ $ticket->checkout_at?->format('d/m/Y H:i') }}</td><td><span class="badge badge-secondary">Selesai</span></td></tr>@empty<tr><td colspan="6" class="text-center text-muted py-5">Belum ada riwayat pendakian selesai.</td></tr>@endforelse</tbody></table></div><div class="card-footer">{{ $tickets->links() }}</div></div>
+@endsection
