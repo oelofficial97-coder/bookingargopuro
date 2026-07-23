@@ -17,7 +17,9 @@ RUN apt-get update && apt-get install -y \
     gd \
     exif
 
-RUN a2enmod rewrite
+RUN a2dismod mpm_event || true \
+    && a2dismod mpm_worker || true \
+    && a2enmod mpm_prefork rewrite
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
@@ -35,7 +37,9 @@ RUN php artisan storage:link || true
 RUN chown -R www-data:www-data storage bootstrap/cache
 
 RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf \
-    && a2enmod rewrite
+    && a2dismod mpm_event || true \
+    && a2dismod mpm_worker || true \
+    && a2enmod mpm_prefork rewrite
 
 EXPOSE 80
 
